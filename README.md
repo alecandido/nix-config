@@ -188,6 +188,24 @@ browser-based SSO and custom OpenConnect scripts may need additional setup.
 An existing standalone `openconnect` tunnel is not a saved NetworkManager VPN:
 disconnect it before activating the new profile.
 
+### OpenVPN
+
+On Niri, NetworkManager's OpenVPN plugin is also available. After rebuilding,
+import a config file as a saved profile:
+
+```sh
+nmcli connection import type openvpn file /path/to/config.ovpn
+nmcli connection modify <name> connection.autoconnect no
+```
+
+(or use **Advanced Network Configuration** → **Import a saved VPN
+configuration**). The profile is named after the file. If it needs a username
+and password, enter them in the editor or leave them unset so the `nm-applet`
+agent asks on connect. Imported profiles appear in Noctalia's **Network** panel
+alongside OpenConnect ones. Certificates and keys referenced by the `.ovpn` are
+used by path, so keep them in a stable location (e.g. `~/.local/share/openvpn/`)
+and out of this repository.
+
 ### Launcher
 
 Vicinae provides the application and file launcher on `Super+D`, `Super+Space`,

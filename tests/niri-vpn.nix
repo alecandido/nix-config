@@ -9,6 +9,7 @@
   agent = home.systemd.user.services.nm-applet;
 in
   assert lib.elem pkgs.networkmanager-openconnect niri.networking.networkmanager.plugins;
+  assert lib.elem pkgs.networkmanager-openvpn niri.networking.networkmanager.plugins;
   assert home.systemd.user.startServices;
   assert lib.elem "graphical-session.target" agent.Install.WantedBy;
   assert lib.elem "graphical-session.target" agent.Unit.PartOf;
@@ -21,6 +22,7 @@ in
       test -x ${pkgs.networkmanagerapplet}/bin/nm-applet
       test -x ${pkgs.networkmanagerapplet}/bin/nm-connection-editor
       test -s ${pkgs.networkmanager-openconnect}/lib/NetworkManager/VPN/nm-openconnect-service.name
+      test -s ${pkgs.networkmanager-openvpn}/lib/NetworkManager/VPN/nm-openvpn-service.name
       test -s ${home.xdg.configFile."systemd/user/nm-applet.service".source}
       test -s ${home.xdg.configFile."noctalia/config.toml".source}
       touch "$out"

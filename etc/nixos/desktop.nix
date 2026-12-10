@@ -53,7 +53,10 @@ in {
       };
       services.displayManager.defaultSession = "niri";
       programs.noctalia.enable = true;
-      networking.networkmanager.plugins = [pkgs.networkmanager-openconnect];
+      networking.networkmanager.plugins = [
+        pkgs.networkmanager-openconnect
+        pkgs.networkmanager-openvpn
+      ];
       services.dbus.packages = [pkgs.gcr_3];
       services.gnome.gnome-keyring.enable = true;
       services.gvfs.enable = true;
