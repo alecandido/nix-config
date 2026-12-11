@@ -83,6 +83,16 @@ window-rule {
     match app-id=r#"(?i)^(bitwarden|com\.bitwarden\.desktop|org\.keepassxc\.KeePassXC|org\.gnome\.World\.Secrets|1password|com\.1password\.1Password)$"#
     block-out-from "screencast"
 }
+// Zoom: auxiliary windows (annotation button, floating video, toolbars, popups)
+// float by default; the main app and meeting windows keep tiling.
+window-rule {
+    match app-id=r#"(?i)^zoom$"#
+    open-floating true
+}
+window-rule {
+    match app-id=r#"(?i)^zoom$"#  title=r#"^(Zoom Workplace.*|Zoom Meeting|Meeting|Zoom Webinar|Zoom)$"#
+    open-floating false
+}
 window-rule {
     match app-id="^dev\\.noctalia\\.Noctalia$"
     open-floating true
