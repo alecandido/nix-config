@@ -19,6 +19,7 @@ in {
       pkgs.noctalia
       pkgs.ddcutil
       pkgs.networkmanagerapplet
+      pkgs.seahorse
     ];
 
     xdg.desktopEntries.network-manager = {
