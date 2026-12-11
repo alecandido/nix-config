@@ -14,6 +14,7 @@ in
   assert lib.elem "graphical-session.target" agent.Install.WantedBy;
   assert lib.elem "graphical-session.target" agent.Unit.PartOf;
   assert agent.Unit.ConditionEnvironment == "WAYLAND_DISPLAY";
+  assert home.xdg.desktopEntries.network-manager.exec == lib.getExe' pkgs.networkmanagerapplet "nm-connection-editor";
   assert !(niri.systemd.user.services ? nm-applet);
   assert lib.elem "nm-applet" home.plan.niri.noctaliaSettings.widget.tray.hidden;
   assert !(gnome.home-manager.users.alessandro.systemd.user.services ? nm-applet);

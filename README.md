@@ -198,8 +198,8 @@ nmcli connection import type openvpn file /path/to/config.ovpn
 nmcli connection modify <name> connection.autoconnect no
 ```
 
-(or use **Advanced Network Configuration** → **Import a saved VPN
-configuration**). The profile is named after the file. If it needs a username
+(or open the **Network Manager** entry in Vicinae, which launches
+`nm-connection-editor`, and use **+** → **Import a saved VPN configuration**). The profile is named after the file. If it needs a username
 and password, enter them in the editor or leave them unset so the `nm-applet`
 agent asks on connect. Imported profiles appear in Noctalia's **Network** panel
 alongside OpenConnect ones. Certificates and keys referenced by the `.ovpn` are

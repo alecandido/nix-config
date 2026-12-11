@@ -21,6 +21,15 @@ in {
       pkgs.networkmanagerapplet
     ];
 
+    xdg.desktopEntries.network-manager = {
+      name = "Network Manager";
+      comment = "Edit network and VPN connections, or import OpenVPN/OpenConnect profiles";
+      exec = lib.getExe' pkgs.networkmanagerapplet "nm-connection-editor";
+      icon = "preferences-system-network";
+      categories = ["Settings" "Network"];
+      settings.Keywords = "NetworkManager;Network;VPN;OpenVPN;OpenConnect;Wi-Fi;Import;Connection;";
+    };
+
     plan.niri.noctaliaSettings = {
       brightness.enable_ddcutil = lib.mkDefault true;
       location.auto_locate = lib.mkDefault true;
