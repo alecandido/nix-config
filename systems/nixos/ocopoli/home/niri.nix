@@ -10,9 +10,11 @@
     text = ''
       for _ in $(seq 1 20); do
         if current="$(noctalia msg wallpaper-get 2>/dev/null)"; then
-          if [ -z "$current" ]; then
-            noctalia msg wallpaper-set ${lib.escapeShellArg wallpaper}
-          fi
+          case "$current" in
+            "" | */share/noctalia/assets/noctalia-wallpaper.png)
+              noctalia msg wallpaper-set ${lib.escapeShellArg wallpaper}
+              ;;
+          esac
           exit 0
         fi
         sleep 0.25
