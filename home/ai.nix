@@ -5,6 +5,7 @@
   lib,
   ...
 }: let
+  cfg = config.plan.ai;
   token = config.age.secrets.llm-qrc-token.path;
   url = config.age.secrets.llm-qrc-url.path;
   # geminiToken = config.age.secrets.gemini-token.path;
@@ -27,39 +28,52 @@
     colorScheme = "terminal";
   };
 in {
-  programs.github-copilot-cli = {
-    enable = true;
-    mutableSettings = true;
-    settings = {
-      editorMode = "vim";
+  options.plan.ai.copilot.enable = lib.mkEnableOption "GitHub Copilot CLI and copilot-qrc";
+
+  config = {
+    programs.github-copilot-cli = lib.mkIf cfg.copilot.enable {
+      enable = true;
+      mutableSettings = true;
+      settings = {
+        editorMode = "vim";
+      };
     };
+
+    home.activation.updateAntigravitySettings = let
+      settings = config.home.homeDirectory + "/.gemini/antigravity-cli/settings.json";
+      jsonUpdate = builtins.toJSON agySettings;
+      tmp = "/tmp/hm-activate-antigravity-settings";
+    in (lib.hm.dag.entryAfter ["writeBoundary"] ''
+      $DRY_RUN_CMD mkdir -p "${config.home.homeDirectory}/.gemini/antigravity-cli"
+      if [ ! -s "${settings}" ]; then
+          echo "{}" > "${settings}"
+      fi
+      ${lib.getExe pkgs.jq} -s '.[0] * .[1]' "${settings}" <(echo '${jsonUpdate}') > "${tmp}"
+      mv "${tmp}" "${settings}"
+    '');
+
+    age.secrets = {
+      llm-qrc-url = {
+        file = inputs.secrets.llm-qrc-url;
+        enable = cfg.copilot.enable;
+      };
+      llm-qrc-token = {
+        file = inputs.secrets.llm-qrc-token;
+        enable = cfg.copilot.enable;
+      };
+      gemini-token.file = inputs.secrets.gemini-token;
+    };
+
+    home.packages =
+      [
+        pkgs.antigravity-cli
+        pkgs.claude-code
+      ]
+      ++ lib.optional cfg.copilot.enable copilotQrc;
+
+    # programs.nushell.extraEnv = ''
+    #   # trim the first character for both, since it is intended for Bash, and it is a $
+    #   $env.GEMINI_API_KEY = (open --raw ${trimFirst geminiToken});
+    # '';
   };
-
-  home.activation.updateAntigravitySettings = let
-    settings = config.home.homeDirectory + "/.gemini/antigravity-cli/settings.json";
-    jsonUpdate = builtins.toJSON agySettings;
-    tmp = "/tmp/hm-activate-antigravity-settings";
-  in (lib.hm.dag.entryAfter ["writeBoundary"] ''
-    $DRY_RUN_CMD mkdir -p "${config.home.homeDirectory}/.gemini/antigravity-cli"
-    if [ ! -s "${settings}" ]; then
-        echo "{}" > "${settings}"
-    fi
-    ${lib.getExe pkgs.jq} -s '.[0] * .[1]' "${settings}" <(echo '${jsonUpdate}') > "${tmp}"
-    mv "${tmp}" "${settings}"
-  '');
-
-  age.secrets.llm-qrc-url.file = inputs.secrets.llm-qrc-url;
-  age.secrets.llm-qrc-token.file = inputs.secrets.llm-qrc-token;
-  age.secrets.gemini-token.file = inputs.secrets.gemini-token;
-
-  home.packages = [
-    pkgs.antigravity-cli
-    pkgs.claude-code
-    copilotQrc
-  ];
-
-  # programs.nushell.extraEnv = ''
-  #   # trim the first character for both, since it is intended for Bash, and it is a $
-  #   $env.GEMINI_API_KEY = (open --raw ${trimFirst geminiToken});
-  # '';
 }

@@ -4,13 +4,7 @@
   extraHomeModules = [
     ./tools.nix
     ./niri.nix
-    ({
-      config,
-      inputs,
-      ...
-    }: {
-      imports = ["${inputs.self}/home/remote-apps.nix"];
-
+    ({config, ...}: {
       plan = {
         amenities.enable = true;
         dconf = {
@@ -20,7 +14,7 @@
           enable = true;
           lsp = true;
         };
-        tex.enable = true;
+        tex.enable = false;
       };
     })
   ];
