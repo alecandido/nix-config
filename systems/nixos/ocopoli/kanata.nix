@@ -1,4 +1,10 @@
-{
+{pkgs, ...}: {
+  # Restart kanata once udev finishes setting up the Bluetooth Keychron K12,
+  # avoiding the 200ms inotify race when hid-apple rebinds it after boot/reconnect.
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Keychron K12", RUN+="${pkgs.systemd}/bin/systemctl try-restart --no-block kanata-victsing.service"
+  '';
+
   services.kanata = {
     enable = true;
     keyboards = {
@@ -21,7 +27,7 @@
           )
 
           (deflayer symbols
-            _
+            caps
             _    _    _    _    _    _    _    _    _    _    _    _    _    _
             \    @bng @at  @car @and @pip home pgdn pgup end  _    _    _
             _    @pnd @dol @lpr @rpr `    left down up   rght _    '    _    _
