@@ -8,6 +8,7 @@
 in {
   programs.firefox = {
     enable = true;
+    configPath = lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) ".mozilla/firefox";
     package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin null;
     # Cf. about:policies#documentation
     policies = {

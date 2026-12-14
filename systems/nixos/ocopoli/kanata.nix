@@ -23,7 +23,7 @@
             `    1    2    3    4    5    6    7    8    9    0    -    =    bspc
             tab  q    w    e    r    t    y    u    i    o    p    [    ]
             @ale @mou s    d    f    g    h    j    k    l    @sym @alq \    ret
-            lsft lctl z    x    c    v    b    n    m    ,    .    /    rsft
+            lsft lctl @suz x    c    v    b    n    m    ,    .    @sus rsft
           )
 
           (deflayer symbols
@@ -61,6 +61,8 @@
             mou (tap-hold-release 200 200 a (layer-while-held mouse))
             ale (tap-hold-release 200 200 esc alt)
             alq (tap-hold-release 200 200 ' alt)
+            suz (tap-hold-release 200 200 z lmet)
+            sus (tap-hold-release 200 200 / lmet)
 
             msu (movemouse-accel-up 3 1000 1 5)
             msd (movemouse-accel-down 3 1000 1 5)

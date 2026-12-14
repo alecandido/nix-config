@@ -136,7 +136,19 @@
   };
 
   # Broot
-  programs.broot.enable = true;
+  # Home Manager's built-in nushell integration emits `--help`, which newer
+  # Nushell rejects as a reserved flag, so strip those lines and source it.
+  programs.broot = {
+    enable = true;
+    enableNushellIntegration = false;
+  };
+  programs.nushell.extraConfig = let
+    brNushell = pkgs.runCommand "br.nushell" {} ''
+      ${lib.getExe pkgs.broot} --print-shell-function nushell | grep -v -- '--help' > "$out"
+    '';
+  in ''
+    source ${brNushell}
+  '';
 
   # Nix helper
   programs.nh = {

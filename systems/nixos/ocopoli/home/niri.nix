@@ -33,7 +33,7 @@ in {
       output "Dell Inc. DELL S2722QC 4PD8MD3" {
           // Highest advertised refresh at 4K (60 Hz over DisplayPort).
           mode "3840x2160"
-          scale 1.25
+          scale 1.15
           transform "normal"
           position x=0 y=0
           focus-at-startup
