@@ -7,6 +7,7 @@
     ({config, ...}: {
       plan = {
         amenities.enable = true;
+        qibocamp.enable = true;
         dconf = {
           enable = !config.plan.niri.enable;
         };
