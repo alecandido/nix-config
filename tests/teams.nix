@@ -4,7 +4,10 @@
 }: let
   inherit (pkgs) lib;
   niri = inputs.self.nixosConfigurations.rose-oasis.config;
-  gnome = inputs.self.nixosConfigurations.ocopoli.config;
+  gnome =
+    (inputs.self.nixosConfigurations.ocopoli.extendModules {
+      modules = [{plan.desktop = lib.mkForce "gnome";}];
+    }).config;
   disabled =
     (inputs.self.nixosConfigurations.rose-oasis.extendModules {
       modules = [{plan.apps.teams.enable = lib.mkForce false;}];

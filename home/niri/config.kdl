@@ -42,27 +42,7 @@ layout {
     background-color "#2e3440"
 }
 
-workspace "1-code" {
-    @primary-output@
-}
-workspace "2-web" {
-    @primary-output@
-}
-workspace "3-work" {
-    @primary-output@
-}
-workspace "4-comms" {
-    @secondary-output@
-    layout {
-        default-column-width { proportion 1.0; }
-    }
-}
-workspace "5-aux" {
-    @secondary-output@
-    layout {
-        default-column-width { proportion 1.0; }
-    }
-}
+@workspaces@
 
 window-rule {
     match app-id=r#"(?i)^firefox$"#
@@ -70,13 +50,13 @@ window-rule {
 }
 window-rule {
     match app-id=r#"(?i)^(thunderbird|org\.mozilla\.Thunderbird|org\.telegram\.desktop|org\.gnome\.Fractal|beeper|com\.beeper\.Beeper)$"#
-    open-on-workspace "4-comms"
+    open-on-workspace "@comms-workspace@"
     default-column-width { proportion 1.0; }
     block-out-from "screencast"
 }
 window-rule {
     match app-id=r#"(?i)^(spotify|com\.spotify\.Client|mpv|io\.mpv\.mpv|vlc|org\.videolan\.VLC)$"#
-    open-on-workspace "5-aux"
+    open-on-workspace "@aux-workspace@"
     default-column-width { proportion 1.0; }
 }
 window-rule {
@@ -114,16 +94,7 @@ binds {
     Mod+Ctrl+Shift+H { move-column-to-monitor-left; }
     Mod+Ctrl+Shift+L { move-column-to-monitor-right; }
 
-    Mod+1 { focus-workspace "1-code"; }
-    Mod+2 { focus-workspace "2-web"; }
-    Mod+3 { focus-workspace "3-work"; }
-    Mod+4 { focus-workspace "4-comms"; }
-    Mod+5 { focus-workspace "5-aux"; }
-    Mod+Shift+1 { move-column-to-workspace "1-code"; }
-    Mod+Shift+2 { move-column-to-workspace "2-web"; }
-    Mod+Shift+3 { move-column-to-workspace "3-work"; }
-    Mod+Shift+4 { move-column-to-workspace "4-comms"; }
-    Mod+Shift+5 { move-column-to-workspace "5-aux"; }
+    @workspace-binds@
     Mod+Tab { focus-workspace-previous; }
     Mod+Page_Down { focus-workspace-down; }
     Mod+Page_Up { focus-workspace-up; }

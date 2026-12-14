@@ -4,7 +4,10 @@
 }: let
   inherit (pkgs) lib;
   niri = inputs.self.nixosConfigurations.rose-oasis.config;
-  gnome = inputs.self.nixosConfigurations.ocopoli.config;
+  gnome =
+    (inputs.self.nixosConfigurations.ocopoli.extendModules {
+      modules = [{plan.desktop = lib.mkForce "gnome";}];
+    }).config;
   home = niri.home-manager.users.alessandro;
   agent = home.systemd.user.services.nm-applet;
 in

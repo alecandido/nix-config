@@ -3,13 +3,18 @@
 
   extraHomeModules = [
     ./tools.nix
-    ({inputs, ...}: {
+    ./niri.nix
+    ({
+      config,
+      inputs,
+      ...
+    }: {
       imports = ["${inputs.self}/home/remote-apps.nix"];
 
       plan = {
         amenities.enable = true;
         dconf = {
-          enable = true;
+          enable = !config.plan.niri.enable;
         };
         neovim = {
           enable = true;
