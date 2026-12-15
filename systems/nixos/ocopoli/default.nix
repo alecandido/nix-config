@@ -71,6 +71,20 @@
   # Ensures binary blobs for Wi-Fi, Bluetooth, and GPU are present
   hardware.enableRedistributableFirmware = true;
 
+  # Avoid high-bitrate A2DP codecs (aptx_hd/ldac) that saturate the shared
+  # RTL8821CU nano dongle alongside the Bluetooth Keychron K12 keyboard.
+  services.pipewire.wireplumber.extraConfig."51-bluez-aac" = {
+    "monitor.bluez.properties" = {
+      "bluez5.codecs" = ["aac" "aptx" "sbc_xq" "sbc"];
+    };
+  };
+
+  # Harden the TP-Link Archer T2UB Nano (RTL8821CU) against BT/Wi-Fi hiccups.
+  boot.extraModprobeConfig = ''
+    options btusb enable_autosuspend=0
+    options rtw88_core disable_lps_deep=y
+  '';
+
   # TODO: Check if the in-kernel rtw88_8821cu driver is stable for the TP-Link
   # Archer T2UB Nano Wi-Fi dongle; if not, fall back to boot.extraModulePackages
   # with rtl8821cu (overriding installTargets = ["modules_install"] for kmodigest)
