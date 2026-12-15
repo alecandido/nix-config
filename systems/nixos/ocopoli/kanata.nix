@@ -2,44 +2,44 @@
   # Restart kanata once udev finishes setting up the Bluetooth Keychron K12,
   # avoiding the 200ms inotify race when hid-apple rebinds it after boot/reconnect.
   services.udev.extraRules = ''
-    ACTION=="add", SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Keychron K12", RUN+="${pkgs.systemd}/bin/systemctl try-restart --no-block kanata-victsing.service"
+    ACTION=="add", SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Keychron K12", RUN+="${pkgs.systemd}/bin/systemctl try-restart --no-block kanata-k12.service"
   '';
 
   services.kanata = {
     enable = true;
     keyboards = {
-      victsing = {
+      k12 = {
         config = ''
           (defsrc
             esc
             `    1    2    3    4    5    6    7    8    9    0    -    =    bspc
-            tab  q    w    e    r    t    y    u    i    o    p    [    ]
-            caps a    s    d    f    g    h    j    k    l    ;    '    \    ret
-            lsft <    z    x    c    v    b    n    m    ,    .    /    rsft
+            tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+            caps a    s    d    f    g    h    j    k    l    ;    '         ret
+            lsft <    z    x    c    v    b    n    m    ,    .    /         rsft
           )
 
           (deflayer base
             esc
             `    1    2    3    4    5    6    7    8    9    0    -    =    bspc
-            tab  q    w    e    r    t    y    u    i    o    p    [    ]
-            @ale @mou s    d    f    g    h    j    k    l    @sym @alq \    ret
-            lsft lctl @suz x    c    v    b    n    m    ,    .    @sus rsft
+            tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+            @ale @mou s    d    f    g    h    j    k    l    @sym @alq      ret
+            lsft lctl @suz x    c    v    b    n    m    ,    .    @sus      rsft
           )
 
           (deflayer symbols
             caps
             _    _    _    _    _    _    _    _    _    _    _    _    _    _
-            \    @bng @at  @car @and @pip home pgdn pgup end  _    _    _
-            _    @pnd @dol @lpr @rpr `    left down up   rght _    '    _    _
-            _    _    @prc @usc @str =    @til +    -    _    _    _    _
+            \    @bng @at  @car @and @pip home pgdn pgup end  _    _    _    _
+            _    @pnd @dol @lpr @rpr `    left down up   rght _    '         _
+            _    _    @prc @usc @str =    @til +    -    _    _    _         _
           )
 
           (deflayer mouse
             _
             _    _    _    _    _    _    _    _    _    _    _    _    _    _
-            _    _    _    @msu _    _    @mwl @mwd @mwu @mwr pp   _    _
-            _    _    @msl @msd @msr _    _    mlft mrgt mmid prev next _    _
-            _    _    _    _    _    _    _    _    mute vold volu del  _
+            _    _    _    @msu _    _    @mwl @mwd @mwu @mwr pp   _    _    prtsc
+            _    _    @msl @msd @msr _    _    mlft mrgt mmid prev next      _
+            _    _    _    _    _    _    _    _    mute vold volu del       _
           )
 
           (defalias
