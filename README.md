@@ -305,7 +305,7 @@ settings.
 | `PageUp` / `PageDown` | Focus the workspace above / below |
 | `Shift+PageUp` / `Shift+PageDown` | Move the column to the workspace above / below |
 | `V` / `Shift+V` | Toggle window floating / switch floating-tiled focus |
-| `Alt+L` / `Shift+E` | Lock / quit |
+| `Alt+L` / `Shift+S` / `Shift+E` | Lock / suspend / quit |
 
 `Print`, `Super+Print`, and `Alt+Print` capture a selection, screen, and window.
 Volume and brightness keys use Noctalia's controls and OSDs. Media keys control

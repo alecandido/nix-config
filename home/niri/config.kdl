@@ -126,6 +126,7 @@ binds {
     Mod+Shift+Comma hotkey-overlay-title="Noctalia Settings" { spawn "@noctalia@" "msg" "settings-toggle"; }
     Mod+Q { close-window; }
     Mod+Alt+L hotkey-overlay-title="Lock Screen" { spawn "@noctalia@" "msg" "session" "lock"; }
+    Mod+Shift+S hotkey-overlay-title="Suspend" { spawn "@noctalia@" "msg" "session" "suspend"; }
     Print { screenshot; }
     Mod+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
